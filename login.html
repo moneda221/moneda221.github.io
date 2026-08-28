@@ -9,26 +9,27 @@
 <body>
     <header>
         <nav class="navbar">
-    <a href="index.html" class="logo">Tech<span>Academy</span></a>
-    <ul class="nav-links">
-        <li><a href="index.html">Inicio</a></li>
-        <li><a href="instalaciones.html">Instalaciones</a></li>
-        <li><a href="cursos.html">Oferta Académica</a></li>
-        <li><a href="admision.html">Admisión</a></li>
-        <li><a href="contacto.html">Contacto</a></li>
-        <li><a href="login.html">Iniciar Sesión</a></li>
-    </ul>
-</nav>
+            <a href="index.html" class="logo">Tech<span>Academy</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="instalaciones.html">Instalaciones</a></li>
+                <li><a href="cursos.html">Oferta Académica</a></li>
+                <li><a href="admision.html">Admisión</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+                <li><a href="login.html" class="active">Iniciar Sesión</a></li>
+            </ul>
+        </nav>
     </header>
 
     <main class="login-wrapper">
-        <section class="form-container" style="width: 100%;">
+        <!-- Formulario principal de Login -->
+        <section id="login-section" class="form-container" style="width: 100%;">
             <h2 class="section-title">Portal Estudiantil</h2>
             <p class="section-subtitle">Ingresa tus credenciales para acceder a tus clases</p>
 
-            <form action="#">
+            <form id="login-form">
                 <div class="form-group">
-                    <label for="email">Correo Electrónico Institutional</label>
+                    <label for="email">Correo Electrónico Institucional</label>
                     <input type="email" id="email" class="form-control" placeholder="alumno@techacademy.edu" required>
                 </div>
 
@@ -40,10 +41,36 @@
                 <button type="submit" class="btn" style="width: 100%;">Ingresar al Portal</button>
             </form>
         </section>
+
+        <!-- Pantalla de Confirmación de Login (Oculta por defecto) -->
+        <section id="confirmacion-login" class="form-container" style="display: none; text-align: center; max-width: 600px; width: 100%;">
+            <div style="font-size: 4rem; color: var(--accent); margin-bottom: 1rem;">✓</div>
+            <h2 class="section-title" style="margin-bottom: 1.5rem;">¡Inicio de Sesión Exitoso!</h2>
+            <p style="font-size: 1.1rem; color: var(--text-muted); margin-bottom: 2rem;">
+                Bienvenido de nuevo. Te estamos redirigiendo a la página principal...
+            </p>
+            <a href="index.html" class="btn">Volver al Inicio</a>
+        </section>
     </main>
 
     <footer>
         <p>&copy; 2026 TechAcademy. Todos los derechos reservados.</p>
     </footer>
+
+    <script>
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Oculta el formulario de login y muestra la vista de confirmación
+            document.getElementById('login-section').style.display = 'none';
+            const confirmBox = document.getElementById('confirmacion-login');
+            confirmBox.style.display = 'block';
+
+            // Redirección automática tras 2 segundos al inicio
+            setTimeout(function() {
+                window.location.href = 'index.html';
+            }, 2000);
+        });
+    </script>
 </body>
 </html>
