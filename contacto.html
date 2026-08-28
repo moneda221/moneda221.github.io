@@ -4,57 +4,83 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TechAcademy - Contacto</title>
-   <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <header>
         <nav class="navbar">
-    <a href="index.html" class="logo">Tech<span>Academy</span></a>
-    <ul class="nav-links">
-        <li><a href="index.html">Inicio</a></li>
-        <li><a href="instalaciones.html">Instalaciones</a></li>
-        <li><a href="cursos.html">Oferta Académica</a></li>
-        <li><a href="admision.html">Admisión</a></li>
-        <li><a href="contacto.html">Contacto</a></li>
-        <li><a href="login.html">Iniciar Sesión</a></li>
-    </ul>
-</nav>
+            <a href="index.html" class="logo">Tech<span>Academy</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="instalaciones.html">Instalaciones</a></li>
+                <li><a href="cursos.html">Oferta Académica</a></li>
+                <li><a href="admision.html">Admisión</a></li>
+                <li><a href="contacto.html" class="active">Contacto</a></li>
+                <li><a href="login.html">Iniciar Sesión</a></li>
+            </ul>
+        </nav>
     </header>
 
     <main>
-        <h2 class="section-title">Contáctanos</h2>
-        <p class="section-subtitle">¿Tienes dudas sobre nuestras carreras o talleres? Escríbenos</p>
+        <!-- Formulario principal -->
+        <div id="contact-wrapper">
+            <h2 class="section-title">Contáctanos</h2>
+            <p class="section-subtitle">¿Tienes dudas sobre nuestras carreras o talleres? Escríbenos</p>
 
-        <div class="contact-grid">
-            <section class="form-container" style="margin: 0; width: 100%;">
-                <form action="#">
-                    <div class="form-group">
-                        <label for="nombre">Nombre Completo</label>
-                        <input type="text" id="nombre" class="form-control" placeholder="Tu nombre" required>
-                    </div>
+            <div class="contact-grid">
+                <section class="form-container" style="margin: 0; width: 100%;">
+                    <form id="contact-form" action="#">
+                        <div class="form-group">
+                            <label for="nombre">Nombre Completo</label>
+                            <input type="text" id="nombre" class="form-control" placeholder="Tu nombre" required>
+                        </div>
 
-                    <div class="form-group">
-                        <label for="email">Correo Electrónico</label>
-                        <input type="email" id="email" class="form-control" placeholder="correo@ejemplo.com" required>
-                    </div>
+                        <div class="form-group">
+                            <label for="email">Correo Electrónico</label>
+                            <input type="email" id="email" class="form-control" placeholder="correo@ejemplo.com" required>
+                        </div>
 
-                    <div class="form-group">
-                        <label for="mensaje">Mensaje o Consulta</label>
-                        <textarea id="mensaje" class="form-control" rows="4" placeholder="Escribe tu mensaje aquí..." required></textarea>
-                    </div>
+                        <div class="form-group">
+                            <label for="mensaje">Mensaje o Consulta</label>
+                            <textarea id="mensaje" class="form-control" rows="4" placeholder="Escribe tu mensaje aquí..." required></textarea>
+                        </div>
 
-                    <button type="submit" class="btn" style="width: 100%;">Enviar Mensaje</button>
-                </form>
-            </section>
+                        <button type="submit" class="btn" style="width: 100%;">Enviar Mensaje</button>
+                    </form>
+                </section>
 
-            <aside class="map-container">
-                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3876.0125807172813!2d-89.227282!3d13.687483!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTPCsDQxJzE0LjkiTiA4OcKwMTMnMzgyMiJX!5e0!3m2!1ses!2ssv!4v1620000000000!5m2!1ses!2ssv" allowfullscreen="" loading="lazy"></iframe>
-            </aside>
+                <aside class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3876.0125807172813!2d-89.227282!3d13.687483!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTPCsDQxJzE0LjkiTiA4OcKwMTMnMzgyMiJX!5e0!3m2!1ses!2ssv!4v1620000000000!5m2!1ses!2ssv" allowfullscreen="" loading="lazy"></iframe>
+                </aside>
+            </div>
+        </div>
+
+        <!-- Pantalla de Confirmación de Mensaje (Oculta por defecto) -->
+        <div id="confirmacion-container" class="form-container" style="display: none; text-align: center; max-width: 600px; margin: 2rem auto;">
+            <div style="font-size: 4rem; color: var(--accent); margin-bottom: 1rem;">✓</div>
+            <h2 class="section-title" style="margin-bottom: 1.5rem;">¡Mensaje Enviado!</h2>
+            <p style="font-size: 1.1rem; color: var(--text-muted); margin-bottom: 2rem;">
+                Muchas gracias por contactarnos. Hemos recibido tu solicitud correctamente y te responderemos a la brevedad.
+            </p>
+            <a href="index.html" class="btn">Volver al Inicio</a>
         </div>
     </main>
 
     <footer>
         <p>&copy; 2026 TechAcademy. Todos los derechos reservados.</p>
     </footer>
+
+    <script>
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Oculta el formulario y muestra la confirmación
+            document.getElementById('contact-wrapper').style.display = 'none';
+            const confirmBox = document.getElementById('confirmacion-container');
+            confirmBox.style.display = 'block';
+            
+            confirmBox.scrollIntoView({ behavior: 'smooth' });
+        });
+    </script>
 </body>
 </html>
