@@ -9,62 +9,89 @@
 <body>
     <header>
         <nav class="navbar">
-    <a href="index.html" class="logo">Tech<span>Academy</span></a>
-    <ul class="nav-links">
-        <li><a href="index.html">Inicio</a></li>
-        <li><a href="instalaciones.html">Instalaciones</a></li>
-        <li><a href="cursos.html">Oferta Académica</a></li>
-        <li><a href="admision.html">Admisión</a></li>
-        <li><a href="contacto.html">Contacto</a></li>
-        <li><a href="login.html">Iniciar Sesión</a></li>
-    </ul>
-</nav>
+            <a href="index.html" class="logo">Tech<span>Academy</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="instalaciones.html">Instalaciones</a></li>
+                <li><a href="cursos.html">Oferta Académica</a></li>
+                <li><a href="admision.html" class="active">Admisión</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+                <li><a href="login.html">Iniciar Sesión</a></li>
+            </ul>
+        </nav>
     </header>
 
     <main>
-        <h2 class="section-title">Formulario de Preinscripción</h2>
-        <p class="section-subtitle">Completa tus datos para iniciar tu proceso de matriculación</p>
+        <!-- Formulario principal de Admisión -->
+        <div id="admision-wrapper">
+            <h2 class="section-title">Formulario de Preinscripción</h2>
+            <p class="section-subtitle">Completa tus datos para iniciar tu proceso de matriculación</p>
 
-        <section class="form-container">
-            <form action="#">
-                <div class="form-group">
-                    <label for="fullname">Nombre Completo del Aspirante</label>
-                    <input type="text" id="fullname" class="form-control" placeholder="Ej. Juan Pérez" required>
-                </div>
+            <section class="form-container">
+                <form id="admision-form" action="#">
+                    <div class="form-group">
+                        <label for="fullname">Nombre Completo del Aspirante</label>
+                        <input type="text" id="fullname" class="form-control" placeholder="Ej. Juan Pérez" required>
+                    </div>
 
-                <div class="form-group">
-                    <label for="tel">Teléfono de Contacto</label>
-                    <input type="tel" id="tel" class="form-control" placeholder="7777-8888" required>
-                </div>
+                    <div class="form-group">
+                        <label for="tel">Teléfono de Contacto</label>
+                        <input type="tel" id="tel" class="form-control" placeholder="7777-8888" required>
+                    </div>
 
-                <div class="form-group">
-                    <label for="email">Correo Electrónico</label>
-                    <input type="email" id="email" class="form-control" placeholder="juan.perez@correo.com" required>
-                </div>
+                    <div class="form-group">
+                        <label for="email">Correo Electrónico</label>
+                        <input type="email" id="email" class="form-control" placeholder="juan.perez@correo.com" required>
+                    </div>
 
-                <div class="form-group">
-                    <label for="carrera">Selecciona el Programa o Carrera</label>
-                    <select id="carrera" class="form-control" required>
-                        <option value="">-- Elegir un curso --</option>
-                        <option value="web">Bootcamp Web Full Stack</option>
-                        <option value="uxui">Diseño UX/UI Profesional</option>
-                        <option value="security">Ethical Hacking & Redes</option>
-                        <option value="mobile">Desarrollo Móvil iOS & Android</option>
-                    </select>
-                </div>
+                    <div class="form-group">
+                        <label for="carrera">Selecciona el Programa o Carrera</label>
+                        <select id="carrera" class="form-control" required>
+                            <option value="">-- Elegir un curso --</option>
+                            <option value="web">Bootcamp Web Full Stack</option>
+                            <option value="uxui">Diseño UX/UI Profesional</option>
+                            <option value="security">Ethical Hacking & Redes</option>
+                            <option value="mobile">Desarrollo Móvil iOS & Android</option>
+                        </select>
+                    </div>
 
-                <div class="form-group">
-                    <label for="documento">Adjuntar Documento de Identidad (PDF/Imagen)</label>
-                    <input type="file" id="documento" class="form-control" required>
-                </div>
+                    <div class="form-group">
+                        <label for="documento">Adjuntar Documento de Identidad (PDF/Imagen)</label>
+                        <input type="file" id="documento" class="form-control" required>
+                    </div>
 
-                <button type="submit" class="btn" style="width: 100%;">Enviar Preinscripción</button>
-            </form>
+                    <button type="submit" class="btn" style="width: 100%;">Enviar Preinscripción</button>
+                </form>
+            </section>
+        </div>
+
+        <!-- Pantalla de Confirmación de Preinscripción (Oculta por defecto) -->
+        <section id="confirmacion-admision" class="form-container" style="display: none; text-align: center; max-width: 600px; margin: 2rem auto;">
+            <div style="font-size: 4rem; color: var(--accent); margin-bottom: 1rem;">✓</div>
+            <h2 class="section-title" style="margin-bottom: 1.5rem;">¡Preinscripción Exitosa!</h2>
+            <p style="font-size: 1.1rem; color: var(--text-muted); margin-bottom: 2rem;">
+                Muchas gracias por aplicar a TechAcademy. Hemos recibido tu solicitud y tus documentos correctamente. Nuestro equipo de admisiones revisará la información y se pondrá en contacto contigo muy pronto.
+            </p>
+            <a href="index.html" class="btn">Volver al Inicio</a>
         </section>
     </main>
 
     <footer>
         <p>&copy; 2026 TechAcademy. Todos los derechos reservados.</p>
     </footer>
+
+    <script>
+        document.getElementById('admision-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Oculta el formulario y despliega la vista de confirmación
+            document.getElementById('admision-wrapper').style.display = 'none';
+            const confirmBox = document.getElementById('confirmacion-admision');
+            confirmBox.style.display = 'block';
+
+            // Scroll suave hacia la tarjeta de confirmación
+            confirmBox.scrollIntoView({ behavior: 'smooth' });
+        });
+    </script>
 </body>
 </html>
